@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap');
+
+:root { font-family: 'DM Sans', sans-serif; color: #264b4a; background: #e9f6ef; font-synthesis: none; }
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; width: 100%; height: 100%; height: 100dvh; min-height: 360px; overflow: hidden; }
+body { background: #e9f6ef; }
+#app { position: relative; isolation: isolate; }
+#game, #game canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#game canvas { display: block; }
+.game-label { position: absolute; z-index: 2; top: clamp(10px, 2vh, 18px); left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none; white-space: nowrap; }
+.eyebrow { display: block; margin-bottom: 4px; color: #52766e; font-size: 9px; font-weight: 700; letter-spacing: .19em; }
+h1 { margin: 0; color: #264b4a; font: 600 clamp(26px, 2.7vw, 34px)/1 'Fraunces', Georgia, serif; letter-spacing: -.045em; }
+h1 span { color: #355b58; font: italic 500 .65em 'Fraunces', Georgia, serif; }
+.corner-note { display: none; }
+.note-dot { width: 7px; height: 7px; border-radius: 50%; background: #ef9c77; box-shadow: 0 0 0 4px #ef9c7725; }
+@media (max-width: 600px) { .game-label { top: 8px; } .eyebrow { font-size: 8px; } }
+
+.intro-open .game-label { opacity: 0; }
+.intro-screen { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: clamp(12px, 3.3vh, 30px); background: rgba(44, 77, 69, .28); backdrop-filter: blur(2px); }
+.intro-screen.is-hidden { display: none; }
+.intro-card { width: min(100%, 1040px); max-height: min(680px, 94dvh); display: grid; grid-template-columns: minmax(240px, .82fr) minmax(0, 1.55fr); overflow: hidden; border: 1px solid rgba(255,255,255,.92); border-radius: 26px; background: #fffbef; box-shadow: 0 24px 70px rgba(42,74,65,.25), 0 3px 9px rgba(42,74,65,.12); }
+.intro-hero { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 4vw, 46px); overflow: hidden; color: #284f4a; background: linear-gradient(160deg, rgba(248,244,221,.96), rgba(222,242,228,.96)); }
+.intro-hero::before, .intro-hero::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+.intro-hero::before { width: 330px; height: 210px; left: -70px; bottom: -125px; background: #a8d4ad; box-shadow: 160px -12px 0 8px #b9dfd0; }
+.intro-hero::after { width: 118px; height: 72px; right: 25px; bottom: 52px; background: #efc99e; border-radius: 60% 60% 10px 10px; box-shadow: 0 -18px 0 -6px #cf806c; }
+.intro-eyebrow { position: relative; z-index: 1; margin: 0 0 14px; color: #63877a; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+.intro-hero h2 { position: relative; z-index: 1; max-width: 340px; margin: 0; color: #294f4a; font: 600 clamp(32px, 3.5vw, 44px)/.98 'Fraunces', Georgia, serif; letter-spacing: -.045em; }
+.intro-subtitle { position: relative; z-index: 1; max-width: 300px; margin: 18px 0 0; color: #496a61; font-size: 16px; line-height: 1.55; }
+.town-stamp { position: absolute; z-index: 2; left: clamp(24px, 4vw, 46px); bottom: 23px; color: #456d60; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+.town-stamp span { color: #d68b70; padding: 0 4px; }
+.intro-content { min-width: 0; display: flex; flex-direction: column; padding: clamp(20px, 3vw, 32px); }
+.intro-copy-grid { min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 12px; padding: 2px 5px 10px 2px; scrollbar-color: #a8c9b7 transparent; scrollbar-width: thin; }
+.intro-copy { min-width: 0; padding: 14px 15px; border: 1px solid #e2ebdd; border-radius: 15px; background: #fffdf6; }
+.intro-copy h3 { margin: 0 0 7px; color: #5b8a70; font-size: 10px; line-height: 1.2; letter-spacing: .14em; }
+.intro-copy p, .intro-copy li { margin: 0; color: #405f58; font-size: 12px; line-height: 1.48; }
+.intro-copy ul { margin: 0; padding-left: 17px; }
+.intro-copy li + li { margin-top: 2px; }
+.intro-footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 14px; border-top: 1px solid #e3ebdf; }
+.intro-footer > span { color: #6c867a; font-size: 10px; line-height: 1.4; }
+#start-game { flex: 0 0 auto; min-width: 156px; min-height: 48px; padding: 0 19px; border: 0; border-radius: 14px; color: #fffdf1; background: #70a985; box-shadow: 0 4px 0 #4d8063; cursor: pointer; font: 700 13px 'DM Sans', sans-serif; letter-spacing: .08em; transition: transform .16s ease, background .16s ease, box-shadow .16s ease; }
+#start-game span { margin-left: 8px; font-size: 17px; }
+#start-game:hover { transform: translateY(-2px); background: #609b78; box-shadow: 0 6px 0 #4d8063; }
+#start-game:active { transform: translateY(2px); box-shadow: 0 2px 0 #4d8063; }
+#start-game:focus-visible { outline: 3px solid #d98269; outline-offset: 3px; }
+@media (max-width: 720px) {
+  .intro-screen { padding: 10px; }
+  .intro-card { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); max-height: 96dvh; border-radius: 20px; }
+  .intro-hero { min-height: 156px; padding: 19px 22px 20px; }
+  .intro-hero h2 { max-width: none; font-size: clamp(29px, 8vw, 40px); }
+  .intro-eyebrow { margin-bottom: 8px; font-size: 8px; }
+  .intro-subtitle { max-width: 70%; margin-top: 8px; font-size: 12px; line-height: 1.35; }
+  .intro-hero::before { width: 200px; height: 120px; left: auto; right: -50px; bottom: -80px; }
+  .intro-hero::after { width: 74px; height: 49px; right: 26px; bottom: 21px; box-shadow: 0 -13px 0 -5px #cf806c; }
+  .town-stamp { display: none; }
+  .intro-content { padding: 12px 15px 14px; }
+  .intro-copy-grid { align-content: start; gap: 8px; }
+  .intro-copy { padding: 11px 12px; }
+  .intro-copy p, .intro-copy li { font-size: 11px; }
+  .intro-footer { margin-top: 3px; padding-top: 10px; }
+  .intro-footer > span { max-width: 45%; font-size: 9px; }
+  #start-game { min-width: 140px; min-height: 44px; }
+}
+@media (max-width: 430px) {
+  .intro-copy-grid { grid-template-columns: 1fr; }
+  .intro-copy { padding: 10px 11px; }
+  .intro-copy p, .intro-copy li { font-size: 10px; }
+  .intro-copy h3 { margin-bottom: 4px; }
+  .intro-footer > span { max-width: 38%; }
+  #start-game { min-width: 132px; }
+}
